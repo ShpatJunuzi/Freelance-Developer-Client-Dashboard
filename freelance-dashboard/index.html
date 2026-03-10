@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!--Sidebar-->
+    <aside class="sidebar">
+       <h2>Dashboard</h2>
+    <ul>
+      <li><a href="#">Overview</a></li>
+      <li><a href="#">Clients</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Tasks</a></li>
+      <li><a href="#">Analytics</a></li>
+    </ul>
+    </aside>
+
+    <!--Main Content-->
+    <main class="main-content">
+      <!--Dashboard Cards-->
+      <section class="dashboard-cards">
+        <div class="card">Total Clients: <span id="total-clients">0</span></div>
+        <div class="card">Active Projects: <span id="active-projects">0</span></div>
+        <div class="card">Completed Tasks: <span id="completed-tasks">0</span></div>
+        <div class="card">Revenue: <span id="revenue">0€</span></div>
+      </section>
+
+      <!--Clients Section-->
+      <section class="clients-section">
+        <h3>Clients</h3>
+        <form id="client-form">
+          <input type="text" id="client-name" placeholder="Client Name" required> 
+          <input type="email" id="client-email" placeholder="Client Email" required> 
+          <button type="submit">Add Client</button>
+        </form>
+        <div id="clients-list">
+          <!--Clients will appear here-->
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

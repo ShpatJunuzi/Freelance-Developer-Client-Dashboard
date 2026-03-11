@@ -1,5 +1,4 @@
-// Array to store clients
-let clients = [];
+let clients = JSON.parse(localStorage.getItem("clients")) || [];
 
 // Select form and client list container
 const clientForm = document.getElementById('client-form');
@@ -15,12 +14,16 @@ function renderClients() {
     const div = document.createElement('div');
     div.classList.add('client-card');
     div.innerHTML = `
-      <span>${client.name} (${client.email})</span>
+      <div>
+      <strong>${client.name}</strong> 
+      <p>(${client.email})</p>
       <button onclick="deleteClient(${client.id})">Delete</button>
     `;
     clientsList.appendChild(div);
   });
   totalClientsSpan.textContent = clients.length;
+
+ localStorage.setItem("clients", JSON.stringify(clients));
 }
 
 // Add client
@@ -42,3 +45,5 @@ function deleteClient(id) {
   clients = clients.filter(client => client.id !== id);
   renderClients();
 }
+
+renderClients();
